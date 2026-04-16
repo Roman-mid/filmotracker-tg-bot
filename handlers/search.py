@@ -10,6 +10,7 @@ from google.oauth2 import service_account
 import json
 from .tools.movie.get_user_movie import get_user_movie
 from utils.get_movie_url import get_movie_url
+from utils.get_movie_link import link_movie
 
 router = Router()
 
@@ -90,7 +91,7 @@ async def get_request(call: types.CallbackQuery, user):
         already_added = f'\n\n✅ <i>{added_movie}</i>' if isFollowedFilm else ''
 
         caption = (
-            f"🎬 <b>{movie_title}</b>\n{release_date or ''}\n\n{desc[:200]}...{already_added}"
+            f"🎬 <b>{movie_title}</b>\n{release_date or ''}\n\n{desc[:200]}... {already_added}"
         )
 
         add_btn = InlineKeyboardButton(
@@ -101,6 +102,11 @@ async def get_request(call: types.CallbackQuery, user):
                 content_type=movie_type,
                 lang=lang
             ).pack()
+        )
+
+        watch_movie_btn = InlineKeyboardButton(
+            text=f"🍿 {button['watch_movie']} 🍿",
+            url=link_movie(movie_title)
         )
 
         keyboard=[
@@ -137,6 +143,8 @@ async def get_request(call: types.CallbackQuery, user):
 
         if not isFollowedFilm:
             keyboard.append([add_btn])
+        
+        keyboard.append([watch_movie_btn])
 
         kb = InlineKeyboardMarkup(inline_keyboard=keyboard)
 

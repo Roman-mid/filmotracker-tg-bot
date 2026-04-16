@@ -6,8 +6,10 @@ from .tools.movie.update_movie_release import update_movie_release
 from .tools.user.update_user_availability import update_user_availability
 from payment.stripe.stripe import stripe_create_checkout_session
 from utils.get_movie_url import check_release_movie_url
-from utils.parse_date import parse_date
+from utils.get_movie_link import link_movie
 from datetime import datetime, date
+from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
+
 
 async def check_follow_list(bot, user):
   user_id = user.user_id
@@ -16,6 +18,7 @@ async def check_follow_list(bot, user):
   subscription_expired = content['payment']['subscription_expired']
   release = content['release']
   new_ep_info = content['next_episode_info']
+  button = content['button']
 
   if (user and (user.subscription_until < datetime.now() or not user.is_active)) and user_id != MASTER_ID:
 
@@ -51,16 +54,19 @@ async def check_follow_list(bot, user):
     movie_id = movie.movie_id
     movie_title = movie.title
 
-    url = check_release_movie_url(movie_type, movie_id)
     try:
+      url = check_release_movie_url(movie_type, movie_id)
       resp = await client.get(url)
       data = resp.json()
+
     except Exception as e:
       print(f"[TMDB error] {e}")
       continue
 
     if not data:
       continue
+
+    title = data.get("title") or data.get("name")
 
     poster = data.get('poster_path')
     next_episode_to_air = None
@@ -79,6 +85,7 @@ async def check_follow_list(bot, user):
         next_ep_sesons_number = next_episode.get('season_number')
 
         message = [
+          f"🎬 <b>{title}</b>\n",
           f'{release['new_episod']}\n', 
           f'{new_ep_info['title']}: {next_ep_name}',
           f'{new_ep_info['episode_number']}: {next_ep_number} / {number_of_eps}',
@@ -89,13 +96,22 @@ async def check_follow_list(bot, user):
 
         message_text = '\n'.join(message)
 
+        watch_movie_btn = InlineKeyboardButton(
+            text=f"🍿 {button['watch_movie']} 🍿",
+            url=link_movie(title)
+        )
+
+        kb = InlineKeyboardMarkup(inline_keyboard=[
+            [watch_movie_btn]
+        ])
+
         if poster:
           image_url = f"https://image.tmdb.org/t/p/w342{poster}"
           await bot.send_photo(chat_id=user_id, photo=image_url, 
-          caption=message_text, parse_mode="HTML")
+          caption=message_text, parse_mode="HTML", reply_markup=kb)
 
         else :
-          await bot.send_message(user_id, message_text, parse_mode="HTML")
+          await bot.send_message(user_id, message_text, parse_mode="HTML", reply_markup=kb)
 
     else :
       overview = data.get('overview')
@@ -104,11 +120,10 @@ async def check_follow_list(bot, user):
       if poster:
         image_url = f"https://image.tmdb.org/t/p/w342{poster}"
         await bot.send_photo(chat_id=user_id, photo=image_url, 
-        caption=message_text, parse_mode="HTML")
+        caption=message_text, parse_mode="HTML", reply_markup=kb)
 
       else :
-        await bot.send_message(user_id, message_text, parse_mode="HTML")
+        await bot.send_message(user_id, message_text, parse_mode="HTML", reply_markup=kb)
 
-    
     await update_movie_release(movie.user_id, movie.movie_id, next_episode_to_air)
    

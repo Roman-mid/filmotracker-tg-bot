@@ -6,6 +6,7 @@ from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 from .utils import FindCallback
 from .tools.movie.get_user_movie import get_user_movie
 from utils.get_movie_url import get_movie_url_details
+from utils.get_movie_link import link_movie
 
 router = Router()
 
@@ -19,7 +20,6 @@ async def show_languages(call: types.CallbackQuery, callback_data: FindCallback,
 
     message = content['message']
     button = content['button']
-    # languages = content['languages']
     providers = content['providers']
     added_movie = content['movie_info']['already_added']
 
@@ -27,6 +27,39 @@ async def show_languages(call: types.CallbackQuery, callback_data: FindCallback,
     movie_id = callback_data.id
     movie_type = callback_data.content_type
     lang = callback_data.lang
+
+
+    try:
+        isFollowedFilm = await get_user_movie(user_id, movie_id)
+    except Exception as e:
+        print(f"Ошибка при проверки фильма в библиотеке юзера (languages): {e}")
+        print(f"[ERROR], user_id={user_id} {type(e).__name__}: {e}")
+    
+    already_added = f'\n\n✅ <i>{added_movie}</i>' if isFollowedFilm else ''
+
+
+    try:
+        url = get_movie_url_details(movie_type, movie_id)
+        resp = await client.get(url)
+        data = resp.json()  
+    except Exception as e:
+        print(f"Ошибка при получении данных о фильме (detailes): {e}")
+        print(f"[ERROR], user_id={user_id} {type(e).__name__}: {e}")
+        await call.message.answer( error[user_lang], parse_mode='HTML')
+        return
+
+    providers_result = data.get('watch/providers')['results']
+    if providers:
+        provider_names_list = list({provider['provider_name'] 
+                            for country in providers_result.values() 
+                            for provider in country.get('flatrate', [])})
+    else:
+        provider_names_list = [message['no_information_available']]
+
+    title = data.get("title") or data.get("name")
+
+    provider_names_list.append(already_added)
+    text = "\n".join(provider_names_list)
 
     details_btn = InlineKeyboardButton(
         text=button['details'],
@@ -66,40 +99,18 @@ async def show_languages(call: types.CallbackQuery, callback_data: FindCallback,
         ).pack()
     )
 
-    try:
-        isFollowedFilm = await get_user_movie(user_id, movie_id)
-    except Exception as e:
-        print(f"Ошибка при проверки фильма в библиотеке юзера (languages): {e}")
-        print(f"[ERROR], user_id={user_id} {type(e).__name__}: {e}")
-    
-    already_added = f'\n\n✅ <i>{added_movie}</i>' if isFollowedFilm else ''
+
+    watch_movie_btn = InlineKeyboardButton(
+        text=f"🍿 {button['watch_movie']} 🍿",
+        url=link_movie(title)
+    )
 
     kb = InlineKeyboardMarkup(inline_keyboard=[
         [details_btn, trailer_btn],
-        [remove_btn if isFollowedFilm else add_btn]
+        [remove_btn if isFollowedFilm else add_btn],
+        [watch_movie_btn]
+
     ])
 
-    try:
-        url = get_movie_url_details(movie_type, movie_id)
-        resp = await client.get(url)
-        data = resp.json()  
-    except Exception as e:
-        print(f"Ошибка при получении данных о фильме (detailes): {e}")
-        print(f"[ERROR], user_id={user_id} {type(e).__name__}: {e}")
-        await call.message.answer( error[user_lang], parse_mode='HTML')
-        return
-
-    providers_result = data.get('watch/providers')['results']
-    if providers:
-        provider_names_list = list({provider['provider_name'] 
-                            for country in providers_result.values() 
-                            for provider in country.get('flatrate', [])})
-    else:
-        provider_names_list = [message['no_information_available']]
-
-    title = data.get("title") or data.get("name")
-
-    provider_names_list.append(already_added)
-    text = "\n".join(provider_names_list)
 
     await call.message.answer(providers(title, text), reply_markup=kb, parse_mode='HTML')

@@ -11,7 +11,11 @@ lang_content = {
             'trailer': 'Trailer',
             'find_movie': 'Find a movie',
             'find_tv': 'Find a TV serial',
-            'subscribe': 'Subscribe'
+            'subscribe': 'Subscribe',
+            'watch_movie': 'Watch Movie',
+            'choose_language': 'Choose a language',
+            'help': 'Instructions',
+            'your_library': 'Your library',
         },
         'message': {
             'not_found': 'Not found', 
@@ -90,7 +94,11 @@ lang_content = {
             'trailer': 'Трейлер',
             'find_movie': 'Найти фильм',
             'find_tv': 'Найти сериал',
-            'subscribe': 'Подписаться'
+            'subscribe': 'Подписаться',
+            'watch_movie': 'Смотреть фильм',
+            'choose_language': 'Выберите язык',
+            'help': 'Инструкция',
+            'your_library': 'Ваша библиотека'
         },
         'message': {
             'not_found': 'Не найдено',
@@ -168,7 +176,11 @@ lang_content = {
             'trailer': 'Трейлер',
             'find_movie': 'Знайти фільм',
             'find_tv': 'Знайти серіал',
-            'subscribe': 'Підписатися'
+            'subscribe': 'Підписатися',
+            'watch_movie': 'Дивитися фільм',
+            'choose_language': 'Виберіть мову',
+            'help': 'Інструкція',
+            'your_library': 'Ваша бібліотека'
         },
         'message': {
             'not_found': 'Не знайдено', 
@@ -246,7 +258,11 @@ lang_content = {
             'trailer': 'المقطع الدعائي',
             'find_movie': 'ابحث عن فيلم',
             'find_tv': 'ابحث عن مسلسل',
-            'subscribe': 'اشترك'
+            'subscribe': 'اشترك',
+            'watch_movie': 'مشاهدة الفيلم',
+            'choose_language': 'اختر اللغة',
+            'help': 'تعليمات',
+            'your_library': 'مكتبتك'
         },
         'message': {
             'not_found': 'لم يتم العثور عليه',
@@ -324,7 +340,11 @@ lang_content = {
             'trailer': 'Bande-annonce',
             'find_movie': 'Trouver un film',
             'find_tv': 'Trouver une série TV',
-            'subscribe': "S'abonner"
+            'subscribe': "S'abonner",
+            'watch_movie': 'Regarder le film',
+            'choose_language': 'Choisissez une langue',
+            'help': 'Instructions',
+            'your_library': 'Votre bibliothèque'
         },
         'message': {
             'not_found': 'Non trouvé',
@@ -402,7 +422,11 @@ lang_content = {
             'trailer': 'Trailer',
             'find_movie': 'Film finden',
             'find_tv': 'Serie finden',
-            'subscribe': 'Abonnieren'
+            'subscribe': 'Abonnieren',
+            'watch_movie': 'Film ansehen',
+            'choose_language': 'Sprache auswählen',
+            'help': 'Anleitung',
+            'your_library': 'Ihre Bibliothek'
         },
         'message': {
             'not_found': 'Nicht gefunden',
@@ -480,7 +504,11 @@ lang_content = {
             'trailer': 'Trailer',
             'find_movie': 'Trova un film',
             'find_tv': 'Trova una serie TV',
-            'subscribe': 'Iscriviti'
+            'subscribe': 'Iscriviti',
+            'watch_movie': 'Guarda il film',
+            'choose_language': 'Scegli una lingua',
+            'help': 'Istruzioni',
+            'your_library': 'La tua libreria'
         },
         'message': {
             'not_found': 'Non trovato',
@@ -558,7 +586,11 @@ lang_content = {
             'trailer': '예고편',
             'find_movie': '영화 찾기',
             'find_tv': 'TV 시리즈 찾기',
-            'subscribe': '구독하기'
+            'subscribe': '구독하기',
+            'watch_movie': '영화 보기',
+            'choose_language': '언어 선택',
+            'help': '지침',
+            'your_library': '내 라이브러리'
         },
         'message': {
             'not_found': '찾을 수 없음',
@@ -636,7 +668,11 @@ lang_content = {
             'trailer': 'Zwiastun',
             'find_movie': 'Znajdź film',
             'find_tv': 'Znajdź serial',
-            'subscribe': 'Subskrybuj'
+            'subscribe': 'Subskrybuj',
+            'watch_movie': 'Obejrzyj film',
+            'choose_language': 'Wybierz język',
+            'help': 'Instrukcja',
+            'your_library': 'Twoja biblioteka'
         },
         'message': {
             'not_found': 'Nie znaleziono',
@@ -714,7 +750,11 @@ lang_content = {
             'trailer': 'Trailer',
             'find_movie': 'Encontrar um filme',
             'find_tv': 'Encontrar uma série de TV',
-            'subscribe': 'Inscrever-se'
+            'subscribe': 'Inscrever-se',
+            'watch_movie': 'Assistir ao filme',
+            'choose_language': 'Escolha um idioma',
+            'help': 'Instruções',
+            'your_library': 'Sua biblioteca'
         },
         'message': {
             'not_found': 'Não encontrado',
@@ -792,7 +832,11 @@ lang_content = {
             'trailer': 'Tráiler',
             'find_movie': 'Buscar una película',
             'find_tv': 'Buscar una serie de TV',
-            'subscribe': 'Suscribirse'
+            'subscribe': 'Suscribirse',
+            'watch_movie': 'Ver la película',
+            'choose_language': 'Elige un idioma',
+            'help': 'Instrucciones',
+            'your_library': 'Tu biblioteca'
         },
         'message': {
             'not_found': 'No encontrado',
@@ -870,7 +914,11 @@ lang_content = {
             'trailer': 'Fragman',
             'find_movie': 'Film bul',
             'find_tv': 'Dizi bul',
-            'subscribe': 'Abone ol'
+            'subscribe': 'Abone ol',
+            'watch_movie': 'Filmi izle',
+            'choose_language': 'Bir dil seçin',
+            'help': 'Talimatlar',
+            'your_library': 'Kütüphaneniz'
         },
         'message': {
             'not_found': 'Bulunamadı',
@@ -948,7 +996,11 @@ lang_content = {
             'trailer': 'Upoutávka',
             'find_movie': 'Najít film',
             'find_tv': 'Najít seriál',
-            'subscribe': 'Odebírat'
+            'subscribe': 'Odebírat',
+            'watch_movie': 'Sledovat film',
+            'choose_language': 'Vyberte jazyk',
+            'help': 'Instrukce',
+            'your_library': 'Vaše knihovna'
         },
         'message': {
             'not_found': 'Nenalezeno',
@@ -1026,7 +1078,11 @@ lang_content = {
             'trailer': 'Trailer',
             'find_movie': 'Vind een film',
             'find_tv': 'Vind een tv-serie',
-            'subscribe': 'Abonneren'
+            'subscribe': 'Abonneren',
+            'watch_movie': 'Bekijk de film',
+            'choose_language': 'Kies een taal',
+            'help': 'Instructies',
+            'your_library': 'Je bibliotheek'
         },
         'message': {
             'not_found': 'Niet gevonden',
@@ -1105,7 +1161,11 @@ lang_content = {
             'trailer': 'Előzetes',
             'find_movie': 'Film keresése',
             'find_tv': 'Sorozat keresése',
-            'subscribe': 'Feliratkozás'
+            'subscribe': 'Feliratkozás',
+            'watch_movie': 'Film megtekintése',
+            'choose_language': 'Válassz egy nyelvet',
+            'help': 'Utasítások',
+            'your_library': 'Könyvtárad'
         },
         'message': {
             'not_found': 'Nem található',
@@ -1184,7 +1244,11 @@ lang_content = {
             'trailer': 'Trailer',
             'find_movie': 'Finn en film',
             'find_tv': 'Finn en TV-serie',
-            'subscribe': 'Abonner'
+            'subscribe': 'Abonner',
+            'watch_movie': 'Se filmen',
+            'choose_language': 'Velg et språk',
+            'help': 'Instruksjoner',
+            'your_library': 'Biblioteket ditt'
         },
         'message': {
             'not_found': 'Ikke funnet',
@@ -1262,7 +1326,11 @@ lang_content = {
             'trailer': 'Trailer',
             'find_movie': 'Hitta en film',
             'find_tv': 'Hitta en TV-serie',
-            'subscribe': 'Prenumerera'
+            'subscribe': 'Prenumerera',
+            'watch_movie': 'Titta på filmen',
+            'choose_language': 'Välj ett språk',
+            'help': 'Instruktioner',
+            'your_library': 'Ditt bibliotek'
         },
         'message': {
             'not_found': 'Inte hittad',

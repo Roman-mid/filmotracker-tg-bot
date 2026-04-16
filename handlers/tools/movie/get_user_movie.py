@@ -4,12 +4,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 @with_db_session
 async def get_user_movie(
-  user_id: str, 
-  movie_id: str,
+  user_id: int, 
+  movie_id: int,
   *, 
   session: AsyncSession
 ) -> UserMovie:
-  async with session.begin(): 
+  # async with session.begin(): 
     result = await session.execute(
       select(UserMovie).where(
         and_(

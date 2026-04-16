@@ -8,7 +8,6 @@ from constants.start_user_message import start_user_message
 from pathlib import Path
 from aiogram.types import FSInputFile
 
-
 router = Router()
 BASE_DIR = Path(__file__).parent.parent
 

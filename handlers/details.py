@@ -7,6 +7,7 @@ from constants.errors import error
 from .utils import FindCallback
 from .tools.movie.get_user_movie import get_user_movie
 from utils.get_movie_url import get_movie_url_details
+from utils.get_movie_link import link_movie
 
 router = Router()
 
@@ -25,57 +26,15 @@ async def get_details(call: types.CallbackQuery, callback_data: FindCallback, us
     movie_info = content['movie_info']
     added_movie = movie_info['already_added']
 
-    trailer_btn = InlineKeyboardButton(
-        text=button['trailer'],
-        callback_data=FindCallback(
-            action="trailer", 
-            id=movie_id, 
-            content_type=content_type,
-            lang=lang
-        ).pack(),
-    )
-    
-    language_btn = InlineKeyboardButton(
-        text=button['providers'],
-        callback_data=FindCallback(
-            action="providers", 
-            id=movie_id, 
-            content_type=content_type,
-            lang=lang
-        ).pack(),
-    )
-
-    add_btn = InlineKeyboardButton(
-        text=button['add'],
-        callback_data=FindCallback(
-            action="add_movie", 
-            id=movie_id, 
-            content_type=content_type,
-            lang=lang
-        ).pack()
-    )
-
-    remove_btn = InlineKeyboardButton(
-        text=button['remove_from'],
-        callback_data=FindCallback(
-            action='remove',
-            id=movie_id,
-            lang=lang
-        ).pack()
-    )
-
     try:
         isFollowedFilm = await get_user_movie(user_id, movie_id)
     except Exception as e:
         print(f"Ошибка при проверки фильма в библиотеке юзера (detailes): {e}")
         print(f"[ERROR], user_id={user_id} {type(e).__name__}: {e}")
 
+
+
     already_added = f'\n\n✅ <i>{added_movie}</i>' if isFollowedFilm else ''
-                
-    kb = InlineKeyboardMarkup(inline_keyboard=[
-        [trailer_btn, language_btn],
-        [remove_btn if isFollowedFilm else add_btn]
-    ])
     
     lang_details = user_lang if user_lang in available_langs else lang
 
@@ -109,7 +68,6 @@ async def get_details(call: types.CallbackQuery, callback_data: FindCallback, us
     seasons = data.get('seasons', [])
     last_season = seasons[-1] if seasons else {}
     number_of_eps = last_season.get('episode_count')
-
     
     number_of_episodes = (
         sum(item['episode_count'] for item in seasons[:-1]) 
@@ -151,6 +109,57 @@ async def get_details(call: types.CallbackQuery, callback_data: FindCallback, us
 
     if len(caption) > 1024:
         caption = caption[:1021] + "..."
+
+    trailer_btn = InlineKeyboardButton(
+        text=button['trailer'],
+        callback_data=FindCallback(
+            action="trailer", 
+            id=movie_id, 
+            content_type=content_type,
+            lang=lang
+        ).pack(),
+    )
+    
+    language_btn = InlineKeyboardButton(
+        text=button['providers'],
+        callback_data=FindCallback(
+            action="providers", 
+            id=movie_id, 
+            content_type=content_type,
+            lang=lang
+        ).pack(),
+    )
+
+    add_btn = InlineKeyboardButton(
+        text=button['add'],
+        callback_data=FindCallback(
+            action="add_movie", 
+            id=movie_id, 
+            content_type=content_type,
+            lang=lang
+        ).pack()
+    )
+
+    remove_btn = InlineKeyboardButton(
+        text=button['remove_from'],
+        callback_data=FindCallback(
+            action='remove',
+            id=movie_id,
+            lang=lang
+        ).pack()
+    )
+
+    watch_movie_btn = InlineKeyboardButton(
+        text=f"🍿 {button['watch_movie']} 🍿",
+        url=link_movie(title)
+    )
+
+    kb = InlineKeyboardMarkup(inline_keyboard=[
+        [trailer_btn, language_btn],
+        [remove_btn if isFollowedFilm else add_btn ],
+        [watch_movie_btn]
+    ])
+
 
     if poster_path:
         poster_url = f"https://image.tmdb.org/t/p/w342{poster_path}"

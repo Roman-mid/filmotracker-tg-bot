@@ -3,6 +3,7 @@ from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 from .utils import FindCallback
 from pathlib import Path
 from .tools.movie.get_user_movie import get_all_user_movie
+from utils.create_main_menu import create_main_menu
 from constants.lang_content import lang_content
 from constants.commands import movie_list_tuple
 from constants.errors import error
@@ -17,6 +18,10 @@ async def show_follow_list(message: types.Message, user):
   content = lang_content.get(user_lang, lang_content['en'])
   button = content['button']
   follow = content['follow_list']
+  your_library = content['button']['your_library']
+
+  main_kb = create_main_menu(user_lang)
+
 
 
   try:
@@ -28,10 +33,10 @@ async def show_follow_list(message: types.Message, user):
     return
   
   if not follow_list:
-    await message.answer(follow['empty_list'], parse_mode='HTML')
+    await message.answer(follow['empty_list'], parse_mode='HTML', reply_markup=main_kb)
     return
   
-  text_lins = [follow['title']]
+  text_lins = [follow['title'] ]
   keyboard_rows = []
 
   for item in follow_list:
@@ -66,6 +71,7 @@ async def show_follow_list(message: types.Message, user):
   kb = InlineKeyboardMarkup(inline_keyboard=keyboard_rows)
 
   await message.answer(text, reply_markup=kb, parse_mode='HTML')
+  await message.answer(text=f'⬆️ {your_library } ⬆️', reply_markup=main_kb, parse_mode='HTML')
 
 
 
