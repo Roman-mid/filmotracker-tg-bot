@@ -1,3 +1,5 @@
+from urllib.parse import quote_plus
+
 def link_movie(title: str) -> str:
-    search_title = title.lower().replace(" ", "+").replace("&", "and")
-    return f'https://kinogo.bike/search/{search_title}'
+    search_title = quote_plus(title.lower())
+    return f'https://kinogo.dance/search/{search_title}'
